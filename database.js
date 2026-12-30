@@ -1,6 +1,6 @@
 
 const DB_NAME = "MyBusinessManagerDB";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 let dbInstance;
 
@@ -16,25 +16,36 @@ function openDatabase() {
     request.onupgradeneeded = event => {
       const db = event.target.result;
 
-      if (!db.objectStoreNames.contains("companies")) {
-        db.createObjectStore("companies", { keyPath: "id" });
-      }
+      const stores = [
+        "companies",
+        "customers",
+        "invoices",
+        "brands",
+        "products"
+      ];
 
-      if (!db.objectStoreNames.contains("customers")) {
-        db.createObjectStore("customers", { keyPath: "id" });
-      }
-
-      if (!db.objectStoreNames.contains("invoices")) {
-        db.createObjectStore("invoices", { keyPath: "id" });
-      }
+      stores.forEach(name => {
+        if (!db.objectStoreNames.contains(name)) {
+          db.createObjectStore(name, { keyPath: "id" });
+        }
+      });
     };
 
     request.onsuccess = event => {
       dbInstance = event.target.result;
+
+      dbInstance.onversionchange = () => {
+        dbInstance.close();
+        dbInstance = null;
+      };
+
       resolve(dbInstance);
     };
 
     request.onerror = () => reject(request.error);
+    request.onblocked = () => {
+      reject(new Error("Close other open tabs of this application and reload."));
+    };
   });
 }
 
@@ -84,6 +95,7 @@ async function deleteRecord(storeName, id) {
 
     transaction.oncomplete = () => resolve(true);
     transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
   });
 }
 
