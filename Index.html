@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142b4a">
+  <meta name="description" content="My Business Manager - Offline business management">
+  <title>My Business Manager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">BUSINESS MANAGEMENT</div>
+        <h1>My Business Manager</h1>
+      </div>
+      <div class="app-avatar">MB</div>
+    </header>
+
+    <main id="app-content">
+      <div class="loading">Loading your business...</div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-page="dashboard" class="nav-item active">
+        <span>⌂</span><small>Home</small>
+      </button>
+      <button data-page="companies" class="nav-item">
+        <span>▣</span><small>Companies</small>
+      </button>
+      <button data-page="customers" class="nav-item">
+        <span>♙</span><small>Customers</small>
+      </button>
+      <button data-page="settings" class="nav-item">
+        <span>⚙</span><small>Settings</small>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-container"></div>
+
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
