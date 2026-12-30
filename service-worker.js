@@ -1,13 +1,15 @@
 
-const CACHE_NAME = "my-business-manager-v1";
+const CACHE_NAME = "my-business-manager-v2";
 
 const FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./database.js",
+  "./inventory.js",
   "./app.js",
   "./manifest.json",
+  "./service-worker.js",
   "./assets/icon.svg"
 ];
 
