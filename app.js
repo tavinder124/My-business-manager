@@ -56,6 +56,7 @@ async function render() {
     if (currentPage === "companies") await renderCompanies();
     if (currentPage === "customers") await renderCustomers();
     if (currentPage === "settings") await renderSettings();
+    if (currentPage === "inventory") await renderInventory();
   } catch (error) {
     console.error(error);
     app.innerHTML = `
